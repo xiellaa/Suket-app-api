@@ -1,0 +1,96 @@
+# @name authToken
+# Variabel untuk menyimpan token autentikasi.
+
+### Register User with Biodata (optional, if you need a new user)
+POST https://513f-180-254-134-164.ngrok-free.app/api/register
+Content-Type: application/json
+
+{
+    "name": "Warga Suket",
+    "email": "warga.suket@desa.com",
+    "password": "password123",
+    "password_confirmation": "password123"
+}
+
+### Login User (to get authToken)
+POST https://513f-180-254-134-164.ngrok-free.app/api/login
+Content-Type: application/json
+
+{
+    "email": "angel@gmail.com",  
+    "password": "12345678"
+}
+
+### Submit New Surat Request (SKTM Example)
+# Penting: Ini menggunakan multipart/form-data untuk upload file.
+# Pastikan Anda telah membuat file dummy_ktp.png dan dummy_kk.png di C:\laragon\www\suket-desa-api\scan\
+# Ganti path file di bawah ini sesuai dengan lokasi file dummy Anda.
+POST https://513f-180-254-134-164.ngrok-free.app/api/surat-request/submit
+Content-Type: multipart/form-data; boundary=---011000010111000001101001
+Authorization: Bearer 14|vqiBQ6HoG1EKPXO6cjPkI2nRKq4LKmZju5HQUewU1e1ae954
+
+---011000010111000001101001
+Content-Disposition: form-data; name="jenis_surat"
+
+SKTM
+
+---011000010111000001101001
+Content-Disposition: form-data; name="keperluan"
+
+Untuk pengajuan bantuan pendidikan anak
+
+---011000010111000001101001
+Content-Disposition: form-data; name="scan_ktp"; filename="ktp.png"
+Content-Type: image/png
+
+< C:/laragon/www/suket-desa-api/scan/ktp.png
+
+---011000010111000001101001
+Content-Disposition: form-data; name="scan_kk"; filename="kk.png"
+Content-Type: image/png
+
+< C:/laragon/www/suket-desa-api/scan/kk.png
+
+---011000010111000001101001--
+
+### Get User's Own Surat Requests
+GET https://513f-180-254-134-164.ngrok-free.app/api/surat-request
+Content-Type: application/json
+Authorization: Bearer 14|vqiBQ6HoG1EKPXO6cjPkI2nRKq4LKmZju5HQUewU1e1ae954
+
+
+### Admin: Update Surat Request Status (requires an existing request ID from previous submission)
+# Ganti {id} dengan ID surat_request yang ingin Anda update (lihat dari hasil submit)
+PUT https://513f-180-254-134-164.ngrok-free.app/api/admin/surat-request/1/status
+Content-Type: application/json
+Authorization: Bearer 14|vqiBQ6HoG1EKPXO6cjPkI2nRKq4LKmZju5HQUewU1e1ae954
+
+{
+    "status": "Disetujui",
+    "nomor_surat": "SUKET/001/2025",
+    "catatan_admin": "Permohonan disetujui, harap ambil surat di kantor desa."
+}
+
+
+### Admin: Get All Surat Requests (for admin panel simulation)
+GET https://513f-180-254-134-164.ngrok-free.app/api/admin/surat-requests
+Content-Type: application/json
+Authorization: Bearer 14|vqiBQ6HoG1EKPXO6cjPkI2nRKq4LKmZju5HQUewU1e1ae954
+
+
+### Admin: Get All Surat Requests Filtered by Status (Example)
+GET https://513f-180-254-134-164.ngrok-free.app/api/admin/surat-requests?status=Diajukan
+Content-Type: application/json
+Authorization: Bearer 14|vqiBQ6HoG1EKPXO6cjPkI2nRKq4LKmZju5HQUewU1e1ae954
+
+
+### Get Authenticated User (to verify biodata, unchanged)
+GET https://513f-180-254-134-164.ngrok-free.app/api/user
+Content-Type: application/json
+Authorization: Bearer 14|vqiBQ6HoG1EKPXO6cjPkI2nRKq4LKmZju5HQUewU1e1ae954
+
+
+### Logout User (unchanged)
+POST https://513f-180-254-134-164.ngrok-free.app/api/logout
+Content-Type: application/json
+Authorization: Bearer 14|vqiBQ6HoG1EKPXO6cjPkI2nRKq4LKmZju5HQUewU1e1ae954
